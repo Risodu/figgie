@@ -6,6 +6,14 @@ from risko import RiskoPlayer
 
 INF = 999999
 
+GAME_FACTORY = lambda: Game((
+    ConstPlayer(5, 10),
+    InteractivePlayer(1, 15, 5),
+    RandomPlayer(1, 20),
+    RandomPlayer(5, 10),
+    RiskoPlayer()
+))
+
 def bernoulli(x: float) -> int:
     w = math.floor(x)
     r = x % 1
@@ -94,13 +102,7 @@ totals = [0] * 5
 wins = [0] * 5
 
 for i in range(100):
-    game = Game((
-        ConstPlayer(5, 10),
-        InteractivePlayer(1, 15, 5),
-        RandomPlayer(1, 20),
-        RandomPlayer(5, 10),
-        RiskoPlayer()
-    ))
+    game = GAME_FACTORY()
 
     for i in range(100):
         game.doTurn()
